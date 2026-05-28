@@ -52,6 +52,15 @@
 
 **Purchase Request Manager** تطبيق متقدم لإدارة طلبات الشراء يجمع بين أفضل الممارسات في تطوير تطبيقات الجوال. تم بناؤه باستخدام معمارية نظيفة وقابلة للتوسع مع التركيز على الأداء والأمان وتجربة المستخدم.
 
+### 🔄 التحديث الأخير - النسخة المحسّنة مع Bloc
+تم تحويل المشروع من **GetX** إلى **Bloc** وتحسينه بشكل جذري:
+- ✨ استبدال نظام إدارة الحالة من GetX إلى Bloc (أكثر استقراراً واختباراً)
+- 🎯 تحسين البنية المعمارية لـ Clean Architecture
+- 📦 تحسين إدارة الاعتماديات والـ Dependency Injection
+- 🧪 تحسين قابلية الاختبار والصيانة
+- ⚡ تحسين الأداء والاستهلاك الذاكري
+- 🔒 تحسينات أمان إضافية
+
 ### المميزات الرئيسية ✨
 - ✅ **نظام الطلبات المتقدم** - إنشاء وتتبع وإدارة طلبات الشراء
 - ✅ **المصادقة الآمنة** - تخزين آمن للبيانات باستخدام Secure Storage
@@ -71,8 +80,9 @@
 |------|--------|-------|
 | **Framework** | ![Flutter](https://img.shields.io/badge/Flutter-3.8+-blue) | إطار عمل متعدد المنصات |
 | **اللغة** | ![Dart](https://img.shields.io/badge/Dart-3.8+-green) | لغة البرمجة الأساسية |
-| **إدارة الحالة** | ![GetX](https://img.shields.io/badge/GetX-4.7+-orange) | إدارة حالة متقدمة وـ Routing |
+| **إدارة الحالة** | ![Bloc](https://img.shields.io/badge/Bloc-8.0+-purple) | إدارة حالة محترفة وقابلة للاختبار |
 | **البرمجة الوظيفية** | ![Dartz](https://img.shields.io/badge/Dartz-0.10+-purple) | Functional Programming |
+| **التوجيه** | ![Go Router](https://img.shields.io/badge/Go%20Router-12.0+-blue) | إدارة التنقل والمسارات |
 | **الشبكة** | ![HTTP](https://img.shields.io/badge/HTTP-1.5+-blue) | طلبات HTTP RESTful |
 | **الأمان** | ![Flutter Secure Storage](https://img.shields.io/badge/Secure%20Storage-9.2+-red) | تخزين آمن للبيانات الحساسة |
 | **الاتصالية** | ![Connection Checker](https://img.shields.io/badge/Connection%20Checker-2.7+-green) | التحقق من حالة الاتصال |
@@ -84,25 +94,29 @@
 ## 🏗 المعمارية
 
 ```
-نمط MVVM + Clean Architecture
-├── Presentation Layer (UI)
+نمط Clean Architecture + BLoC Pattern
+├── Presentation Layer (UI + BLoC)
 │   ├── Pages / Screens
-│   └── Widgets / Components
+│   ├── Widgets / Components
+│   └── BLoCs (State Management)
 ├── Domain Layer (Business Logic)
 │   ├── Entities
 │   ├── Repositories (Interfaces)
 │   └── Use Cases
 └── Data Layer (Data Sources)
     ├── Models
-    ├── API Services
-    └── Local Storage
+    ├── Data Sources (Remote/Local)
+    ├── Repository Implementations
+    └── Services
 ```
 
 ### المميزات المعمارية:
 - 🎯 **Separation of Concerns** - فصل واضح بين الطبقات
-- 🔄 **Dependency Injection** - الحقن التلقائي للاعتماديات عبر GetX
-- 🧪 **قابلية الاختبار** - تصميم يسهل كتابة الاختبارات
+- 🔄 **Dependency Injection** - الحقن التلقائي للاعتماديات
+- 🧪 **قابلية الاختبار** - تصميم يسهل كتابة الاختبارات (خاصة مع Bloc)
 - 📦 **قابلية إعادة الاستخدام** - مكونات قابلة للتوسع
+- 🌊 **Reactive Programming** - برمجة تفاعلية مع Bloc
+- 📊 **State Management** - إدارة حالة قوية وموثوقة
 
 ---
 
@@ -111,28 +125,39 @@
 ```
 lib/
 ├── main.dart                          # نقطة الدخول الرئيسية
-├── app_route.dart                     # تعريف المسارات والـ Navigation
-├── app/
-│   └── app_binding.dart               # حقن الاعتماديات
+├── app_router.dart                    # تعريف المسارات والـ Navigation
+├── core/
+│   ├── class/                         # الفئات الأساسية المشتركة
+│   ├── function/                      # الدوال المساعدة
+│   ├── service_locator.dart           # حقن الاعتماديات (GetIt)
+│   └── widgets/                       # الـ Widgets المشتركة
 ├── constant/
 │   ├── api_endpoints.dart             # نقاط نهاية API
 │   └── app_route.dart                 # ثوابت المسارات
-├── core/
-│   ├── class/                         # الفئات الأساسية المشتركة
-│   └── function/                      # الدوال المساعدة
-├── features/                          # الميزات الرئيسية
-│   ├── admin/                         # ميزات المسؤول
-│   ├── auth/                          # نظام المصادقة
-│   └── user/                          # ميزات المستخدم
-├── model/                             # نماذج البيانات
-│   ├── category_model.dart
-│   ├── product_model.dart
-│   ├── user_model.dart
+├── features/                          # الميزات الرئيسية (MVVM + Clean Arch)
+│   ├── auth/
+│   │   ├── data/
+│   │   │   ├── datasources/
+│   │   │   ├── models/
+│   │   │   └── repositories/
+│   │   ├── domain/
+│   │   │   ├── entities/
+│   │   │   ├── repositories/
+│   │   │   └── usecases/
+│   │   └── presentation/
+│   │       ├── bloc/
+│   │       ├── pages/
+│   │       └── widgets/
+│   ├── dashboard/                     # (نفس البنية)
+│   ├── products/                      # (نفس البنية)
+│   ├── categories/                    # (نفس البنية)
+│   └── orders/                        # (نفس البنية)
+├── model/                             # نماذج البيانات العامة
 │   └── order/
-├── services/                          # الخدمات
-│   ├── api_service.dart               # خدمة API
-│   └── order_service.dart             # خدمة الطلبات
+├── services/                          # الخدمات المشتركة
+│   └── api_service.dart               # خدمة API
 └── test/                              # الاختبارات
+    └── widget_test.dart
 
 ```
 
@@ -211,20 +236,30 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   dartz: ^0.10.1                    # Functional Programming
+  flutter_bloc: ^8.0.0              # إدارة الحالة باستخدام BLoC
+  bloc: ^8.0.0                      # BLoC Core Library
   flutter_secure_storage: ^9.2.4    # التخزين الآمن
   http: ^1.5.0                      # طلبات HTTP
   internet_connection_checker_plus: ^2.7.2  # فحص الاتصال
-  get: ^4.7.2                       # إدارة الحالة و Routing
+  go_router: ^12.0.0                # التوجيه والتنقل
 ```
 
 ---
 
-## 🔐 الأمان
+## 🔐 الأمان والتحسينات
 
+### الأمان
 - ✅ **Secure Storage** - تخزين آمن للتوكنات والبيانات الحساسة
 - ✅ **HTTPS Only** - اتصالات آمنة مع الخادم
 - ✅ **Input Validation** - التحقق من المدخلات
 - ✅ **Error Handling** - معالجة آمنة للأخطاء
+
+### التحسينات الحديثة
+- ⚡ **Bloc for State Management** - نظام إدارة حالة موثوق وقابل للاختبار
+- 🧪 **Enhanced Testability** - قابلية أفضل للاختبار والتطوير
+- 📱 **Performance Optimization** - تحسينات الأداء والذاكري
+- 🔄 **Clean Architecture** - هيكل معماري نظيف وقابل للتوسع
+- 🎯 **Reactive Programming** - برمجة تفاعلية مع Streams
 
 ---
 
@@ -258,9 +293,11 @@ flutter test --coverage
 
 ## 📊 النسخ والبيانات
 
-- **النسخة الحالية**: 1.0.0
-- **الحالة**: في التطوير النشط
-- **آخر تحديث**: 2024
+- **النسخة الحالية**: 2.0.0
+- **الحالة**: محسّن وفي التطوير النشط
+- **آخر تحديث**: 2026
+- **الإصدار السابق**: 1.0.0 (GetX)
+- **الإصدار الحالي**: 2.0.0 (Bloc) - محسّن وموثوق
 
 ---
 

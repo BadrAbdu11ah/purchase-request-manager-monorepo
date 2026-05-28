@@ -9,17 +9,27 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # الحزمة الأساسية للتعامل مع الـ Annotations
+  freezed_annotation: ^2.4.4
+  
   cupertino_icons: ^1.0.8
-  dartz: ^0.10.1
+  fpdart: ^1.2.0
   flutter_secure_storage: ^9.2.4
   http: ^1.5.0
   internet_connection_checker_plus: ^2.7.2
-  get: ^4.7.2
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.8
+  get_it: ^9.2.1
+  awesome_dialog: ^3.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  # المحرك المسؤول عن تشغيل مولدات الكود
+  build_runner: ^2.4.9 
+  # المولد الخاص بـ Freezed
+  freezed: ^2.4.7
 
 flutter:
   uses-material-design: true

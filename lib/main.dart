@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:purchase_request_manager/app_route.dart';
-import 'package:purchase_request_manager/app/app_binding.dart';
+import 'package:purchase_request_manager/app_router.dart';
+import 'package:purchase_request_manager/core/id/injection.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  await init();
   runApp(const MyApp());
 }
 
@@ -14,11 +13,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
+    return MaterialApp(
       title: 'Purchase Request Manager',
       debugShowCheckedModeBanner: false,
-      initialBinding: AppBinding(),
-      getPages: AppRoute.routes,
+      onGenerateRoute: AppRouter().onGenerateRoute,
       initialRoute: '/',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
