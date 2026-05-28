@@ -37,13 +37,13 @@
 <div align="center">
   <table>
     <tr>
-      <td><img src="./assets/screenshots/screenshot1.png" width="250" alt="الشاشة الأولى"/></td>
-      <td><img src="./assets/screenshots/screenshot2.png" width="250" alt="الشاشة الثانية"/></td>
-      <td><img src="./assets/screenshots/screenshot3.png" width="250" alt="الشاشة الثالثة"/></td>
+      <td><img src="./assets/screenshots/screenshot1.jpg" width="250" alt="الشاشة الأولى"/></td>
+      <td><img src="./assets/screenshots/screenshot2.jpg" width="250" alt="الشاشة الثانية"/></td>
+      <td><img src="./assets/screenshots/screenshot3.jpg" width="250" alt="الشاشة الثالثة"/></td>
     </tr>
   </table>
   
-  > أضيف لقطات الشاشة في مجلد `assets/screenshots/`
+
 </div>
 
 ---
