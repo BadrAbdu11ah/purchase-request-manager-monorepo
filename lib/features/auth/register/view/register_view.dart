@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:purchase_request_manager/constant/app_route.dart';
-import 'package:purchase_request_manager/core/class/state_request.dart';
-import 'package:purchase_request_manager/core/class/handling_data_view.dart';
 import 'package:purchase_request_manager/features/auth/register/bloc/register_bloc.dart';
 import 'package:purchase_request_manager/features/auth/register/widgets/register_form.dart';
 

@@ -331,7 +331,7 @@ class __$$DeleteEventImplCopyWithImpl<$Res>
   $Res call({Object? id = null}) {
     return _then(
       _$DeleteEventImpl(
-        null == id
+        id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as int,
@@ -343,7 +343,7 @@ class __$$DeleteEventImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$DeleteEventImpl implements _DeleteEvent {
-  const _$DeleteEventImpl(this.id);
+  const _$DeleteEventImpl({required this.id});
 
   @override
   final int id;
@@ -442,7 +442,7 @@ class _$DeleteEventImpl implements _DeleteEvent {
 }
 
 abstract class _DeleteEvent implements ViewCategoriesEvent {
-  const factory _DeleteEvent(final int id) = _$DeleteEventImpl;
+  const factory _DeleteEvent({required final int id}) = _$DeleteEventImpl;
 
   int get id;
 

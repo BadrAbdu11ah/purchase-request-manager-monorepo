@@ -4,5 +4,5 @@ part of 'home_bloc.dart';
 class HomeEvent with _$HomeEvent {
   const factory HomeEvent.logout() = _Logout;
   // حدث التنقل بين التبويبات السفلية
-  const factory HomeEvent.changePage(int index) = _ChangePage;
+  const factory HomeEvent.changePage({required int index}) = _ChangePage;
 }

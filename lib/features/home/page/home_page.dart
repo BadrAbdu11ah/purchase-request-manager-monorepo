@@ -125,7 +125,9 @@ class HomePage extends StatelessWidget {
             bottomNavigationBar: BottomNavigationBar(
               currentIndex: currentIndex,
               onTap: (index) {
-                context.read<HomeBloc>().add(HomeEvent.changePage(index));
+                context.read<HomeBloc>().add(
+                  HomeEvent.changePage(index: index),
+                );
               },
               selectedItemColor: Colors.teal,
               unselectedItemColor: Colors.grey,

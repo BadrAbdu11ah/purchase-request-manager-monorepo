@@ -16,7 +16,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   final CategoriesData categoriesData;
   final ProductsData productsData;
   final OrdersData ordersData;
-  StreamSubscription? _subscription;
+  final List<StreamSubscription> _subscriptions = [];
 
   DashboardBloc({
     required this.ordersData,
@@ -25,30 +25,42 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     required this.productsData,
   }) : super(const DashboardState.initial()) {
     // // استمع لصافرة الإضافة وحدّث الداشبورد
-    _subscription = categoriesData.onCategoryAdded.listen((_) {
-      add(const DashboardEvent.refresh());
-    });
+    _subscriptions.add(
+      categoriesData.onCategoryAdded.listen((_) {
+        add(const DashboardEvent.refresh());
+      }),
+    );
 
-    _subscription = productsData.onProductAdded.listen((_) {
-      add(const DashboardEvent.refresh());
-    });
+    _subscriptions.add(
+      productsData.onProductAdded.listen((_) {
+        add(const DashboardEvent.refresh());
+      }),
+    );
 
-    _subscription = ordersData.onOrderAdded.listen((_) {
-      add(const DashboardEvent.refresh());
-    });
+    _subscriptions.add(
+      ordersData.onOrderAdded.listen((_) {
+        add(const DashboardEvent.refresh());
+      }),
+    );
 
     // // استمع لصافرة الحذف وحدّث الداشبورد
-    _subscription = categoriesData.onCategoryDeleted.listen((_) {
-      add(const DashboardEvent.refresh());
-    });
+    _subscriptions.add(
+      categoriesData.onCategoryDeleted.listen((_) {
+        add(const DashboardEvent.refresh());
+      }),
+    );
 
-    _subscription = productsData.onProductDeleted.listen((_) {
-      add(const DashboardEvent.refresh());
-    });
+    _subscriptions.add(
+      productsData.onProductDeleted.listen((_) {
+        add(const DashboardEvent.refresh());
+      }),
+    );
 
-    _subscription = ordersData.onOrderDeleted.listen((_) {
-      add(const DashboardEvent.refresh());
-    });
+    _subscriptions.add(
+      ordersData.onOrderDeleted.listen((_) {
+        add(const DashboardEvent.refresh());
+      }),
+    );
 
     on<DashboardEvent>((event, emit) async {
       await event.when(
@@ -60,7 +72,9 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
   @override
   Future<void> close() {
-    _subscription?.cancel();
+    for (var sub in _subscriptions) {
+      sub.cancel();
+    }
     return super.close();
   }
 

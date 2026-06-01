@@ -37,9 +37,9 @@
 <div align="center">
   <table>
     <tr>
-      <td><img src="./assets/images/screenshots/screenshot1.jpg" width="250" alt="الشاشة الأولى"/></td>
-      <td><img src="./assets/images/screenshots/screenshot2.jpg" width="250" alt="الشاشة الثانية"/></td>
-      <td><img src="./assets/images/screenshots/screenshot3.jpg" width="250" alt="الشاشة الثالثة"/></td>
+      <td><img src="assets/images/screenshots/screenshot1.jpg" width="250" alt="الشاشة الأولى"/></td>
+      <td><img src="assets/images/screenshots/screenshot2.jpg" width="250" alt="الشاشة الثانية"/></td>
+      <td><img src="assets/images/screenshots/screenshot3.jpg" width="250" alt="الشاشة الثالثة"/></td>
     </tr>
   </table>
 </div>

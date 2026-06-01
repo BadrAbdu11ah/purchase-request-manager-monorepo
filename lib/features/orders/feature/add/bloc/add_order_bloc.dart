@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:purchase_request_manager/core/class/failure.dart';
 import 'package:purchase_request_manager/features/orders/data/orders_data.dart';
 import 'package:purchase_request_manager/model/category_model.dart';
 import 'package:purchase_request_manager/model/product_model.dart';
@@ -12,7 +13,7 @@ class AddOrderBloc extends Bloc<AddOrderEvent, AddOrderState> {
   final OrdersData ordersData;
 
   AddOrderBloc(this.ordersData) : super(const AddOrderState()) {
-    on<_LoadData>((event, emit) => _onLoadData(emit));
+    on<_LoadData>((event, emit) async => await _onLoadData(emit));
 
     on<_SelectCategory>(
       (event, emit) => _onSelectCategory(event.category, emit),
@@ -32,50 +33,67 @@ class AddOrderBloc extends Bloc<AddOrderEvent, AddOrderState> {
   Future<void> _onLoadData(Emitter<AddOrderState> emit) async {
     emit(state.copyWith(status: const AddOrderStatus.loading()));
 
+    // 1. جلب المنتجات أولاً وانتظار النتيجة
     final productsResult = await ordersData.getProducts();
 
-    await productsResult.fold(
-      (failure) async => emit(
-        state.copyWith(status: AddOrderStatus.serverFailure(failure.message)),
+    // متغيرات مؤقتة لحفظ البيانات المستلمة بأمان
+    List<ProductModel>? loadedProducts;
+    Failure? productsFailure;
+
+    productsResult.fold(
+      (failure) => productsFailure = failure,
+      (productsData) => loadedProducts = productsData,
+    );
+
+    // التحقق من فشل عملية المنتجات
+    if (productsFailure != null) {
+      emit(
+        state.copyWith(
+          status: AddOrderStatus.serverFailure(productsFailure!.message),
+        ),
+      );
+      return;
+    }
+
+    // التحقق من أن القائمة فارغة
+    if (loadedProducts == null || loadedProducts!.isEmpty) {
+      emit(
+        state.copyWith(
+          products: [],
+          filteredProducts: [],
+          status: const AddOrderStatus.noData(),
+        ),
+      );
+      return;
+    }
+
+    // حقن المنتجات المبدئية في الـ State
+    emit(
+      state.copyWith(
+        products: loadedProducts!,
+        filteredProducts: [],
+        selectedCategoryId: 0,
       ),
-      (productsData) async {
-        if (productsData.isEmpty) {
-          emit(
-            state.copyWith(
-              products: [],
-              filteredProducts: [],
-              status: const AddOrderStatus.noData(),
-            ),
-          );
-          return;
+    );
+
+    // 2. جلب الأصناف ثانياً بعد نجاح المنتجات وانتظارها بشكل صريح ومستقيم
+    final categoriesResult = await ordersData.getCategories();
+
+    categoriesResult.fold(
+      (failure) =>
+          emit(state.copyWith(status: AddOrderStatus.failure(failure.message))),
+      (categoriesData) {
+        List<CategoryModel> updatedCategories = List.from(categoriesData);
+        if (!updatedCategories.any((element) => element.id == -1)) {
+          updatedCategories.add(CategoryModel(id: -1, name: "بدون تصنيف"));
         }
 
+        // هنا سيعمل الـ emit بأمان مطلق لأننا على المسار الرئيسي للدالة غير التزامنية الموعودة
         emit(
           state.copyWith(
-            products: productsData,
-            filteredProducts: [],
-            selectedCategoryId: 0,
+            categories: updatedCategories,
+            status: const AddOrderStatus.initial(),
           ),
-        );
-
-        final categoriesResult = await ordersData.getCategories();
-
-        categoriesResult.fold(
-          (failure) => emit(
-            state.copyWith(status: AddOrderStatus.failure(failure.message)),
-          ),
-          (categoriesData) {
-            List<CategoryModel> updatedCategories = List.from(categoriesData);
-            if (!updatedCategories.any((element) => element.id == -1)) {
-              updatedCategories.add(CategoryModel(id: -1, name: "بدون تصنيف"));
-            }
-            emit(
-              state.copyWith(
-                categories: updatedCategories,
-                status: const AddOrderStatus.initial(),
-              ),
-            );
-          },
         );
       },
     );

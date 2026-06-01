@@ -46,7 +46,7 @@ class ViewOrdersForm extends StatelessWidget {
                   desc: 'هل أنت متأكد أنك تريد حذف هذا الطلب؟',
                   btnOkOnPress: () {
                     context.read<ViewOrdersBloc>().add(
-                      ViewOrdersEvent.delete(order.id),
+                      ViewOrdersEvent.delete(id: order.id),
                     );
                   },
                 ).show();

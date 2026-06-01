@@ -17,7 +17,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   void initState() {
     super.initState();
     context.read<OrderDetailsBloc>().add(
-      OrderDetailsEvent.loadOrderDetails(widget.orderId),
+      OrderDetailsEvent.loadOrderDetails(id: widget.orderId),
     );
   }
 
@@ -33,7 +33,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             failure: (errorMessage) => AppErrorWidget(
               message: errorMessage,
               onRetry: () => context.read<OrderDetailsBloc>().add(
-                OrderDetailsEvent.loadOrderDetails(widget.orderId),
+                OrderDetailsEvent.loadOrderDetails(id: widget.orderId),
               ),
             ),
             success: (orderDetails) =>

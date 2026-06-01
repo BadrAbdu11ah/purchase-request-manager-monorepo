@@ -204,7 +204,7 @@ class __$$ChangePageImplCopyWithImpl<$Res>
   $Res call({Object? index = null}) {
     return _then(
       _$ChangePageImpl(
-        null == index
+        index: null == index
             ? _value.index
             : index // ignore: cast_nullable_to_non_nullable
                   as int,
@@ -216,7 +216,7 @@ class __$$ChangePageImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$ChangePageImpl implements _ChangePage {
-  const _$ChangePageImpl(this.index);
+  const _$ChangePageImpl({required this.index});
 
   @override
   final int index;
@@ -309,7 +309,7 @@ class _$ChangePageImpl implements _ChangePage {
 }
 
 abstract class _ChangePage implements HomeEvent {
-  const factory _ChangePage(final int index) = _$ChangePageImpl;
+  const factory _ChangePage({required final int index}) = _$ChangePageImpl;
 
   int get index;
 

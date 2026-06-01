@@ -19,7 +19,7 @@ class EditProductBloc extends Bloc<EditProductEvent, EditProductState> {
         loadCategories: () => _onLoadCategories(emit),
         selectCategory: (category) => _onSelectCategory(category, emit),
         submit: (id, name, price, unit, minLimit) =>
-            _onSubmit(name, price, unit, minLimit, emit),
+            _onSubmit(id, name, price, unit, minLimit, emit),
       );
     });
   }
@@ -52,6 +52,7 @@ class EditProductBloc extends Bloc<EditProductEvent, EditProductState> {
   }
 
   Future<void> _onSubmit(
+    int id,
     String name,
     int price,
     String unit,
@@ -60,7 +61,8 @@ class EditProductBloc extends Bloc<EditProductEvent, EditProductState> {
   ) async {
     emit(state.copyWith(status: const EditProductStatus.loading()));
 
-    final result = await productsData.addProduct(
+    final result = await productsData.editProducts(
+      id,
       name,
       price,
       state.selectedCategory.isEmpty ? null : state.selectedCategory.id,

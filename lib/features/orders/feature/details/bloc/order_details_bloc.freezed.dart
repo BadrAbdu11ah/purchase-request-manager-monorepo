@@ -117,7 +117,7 @@ class __$$LoadOrderDetailsImplCopyWithImpl<$Res>
   $Res call({Object? id = null}) {
     return _then(
       _$LoadOrderDetailsImpl(
-        null == id
+        id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as int,
@@ -129,7 +129,7 @@ class __$$LoadOrderDetailsImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$LoadOrderDetailsImpl implements _LoadOrderDetails {
-  const _$LoadOrderDetailsImpl(this.id);
+  const _$LoadOrderDetailsImpl({required this.id});
 
   @override
   final int id;
@@ -219,7 +219,8 @@ class _$LoadOrderDetailsImpl implements _LoadOrderDetails {
 }
 
 abstract class _LoadOrderDetails implements OrderDetailsEvent {
-  const factory _LoadOrderDetails(final int id) = _$LoadOrderDetailsImpl;
+  const factory _LoadOrderDetails({required final int id}) =
+      _$LoadOrderDetailsImpl;
 
   @override
   int get id;

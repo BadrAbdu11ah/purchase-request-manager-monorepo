@@ -37,7 +37,7 @@ class ViewCategoriesList extends StatelessWidget {
             ),
             onDelete: () {
               context.read<ViewCategoriesBloc>().add(
-                ViewCategoriesEvent.delete(category.id),
+                ViewCategoriesEvent.delete(id: category.id),
               );
             },
             canAddProduct: canAddProduct,

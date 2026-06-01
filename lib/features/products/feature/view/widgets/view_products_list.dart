@@ -40,7 +40,7 @@ class ViewProductsList extends StatelessWidget {
                   },
                   onDelete: () {
                     context.read<ViewProductsBloc>().add(
-                      ViewProductsEvent.delete(product.id),
+                      ViewProductsEvent.delete(id: product.id),
                     );
                   },
                   canAddProduct: canAddProduct,
